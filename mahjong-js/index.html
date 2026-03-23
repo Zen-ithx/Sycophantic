@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Mahjong - Classic Solo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Senior Mahjong</h1>
+        <div class="controls">
+            <button id="theme-toggle">🌗 Toggle Theme</button>
+            <button id="new-game">🔄 New Game</button>
+        </div>
+    </header>
+
+    <main class="game-container">
+        <div id="tiles-viewport" class="tiles-viewport">
+            <!-- Tiles will be generated here by main.js -->
+        </div>
+
+        <div id="win-overlay" class="win-overlay">
+            <h2>You Win! 🎉</h2>
+            <button id="play-again">Play Again</button>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
