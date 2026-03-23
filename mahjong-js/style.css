@@ -1,0 +1,190 @@
+:root {
+  /* Default Light Mode High-Contrast Theme */
+  --bg-color: #f0f4f8;
+  --text-color: #1a202c;
+  --header-bg: #2b6cb0;
+  --header-text: #ffffff;
+  
+  --board-bg: #276749;
+  
+  --tile-bg: #ffffff;
+  --tile-border: #2d3748;
+  --tile-text: #000000;
+  
+  --tile-selected: #fbd38d;
+  --tile-selected-border: #dd6b20;
+  --tile-blocked-bg: #e2e8f0;
+  
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+[data-theme='dark'] {
+  /* Dark Mode High-Contrast Theme */
+  --bg-color: #1a202c;
+  --text-color: #f7fafc;
+  --header-bg: #2d3748;
+  --header-text: #f7fafc;
+  
+  --board-bg: #171923;
+  
+  --tile-bg: #2d3748;
+  --tile-border: #a0aec0;
+  --tile-text: #ffffff;
+  
+  --tile-selected: #b7791f;
+  --tile-selected-border: #fbd38d;
+  --tile-blocked-bg: #4a5568;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+}
+
+button {
+  border-radius: 8px;
+  border: 2px solid transparent;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: var(--tile-bg);
+  color: var(--text-color);
+  transition: border-color 0.25s, transform 0.1s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+  border-color: var(--tile-selected-border);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.game-container {
+  flex-grow: 1;
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--board-bg);
+  overflow: hidden;
+}
+
+/* The viewport for the tiles */
+.tiles-viewport {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  /* Centering adjustment matches React version's translate */
+  transform: translateX(-180px) translateY(-50px);
+}
+
+.mahjong-tile {
+  position: absolute;
+  width: 45px;
+  height: 60px;
+  background-color: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  border-bottom: 4px solid var(--tile-border);
+  border-right: 4px solid var(--tile-border);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.2s ease, 
+              border-color 0.2s ease,
+              background-color 0.2s ease,
+              opacity 0.2s ease;
+}
+
+/* Base style for tiles (z=0) */
+.mahjong-tile.layer-0 { z-index: 10; }
+.mahjong-tile.layer-1 { z-index: 20; }
+.mahjong-tile.layer-2 { z-index: 30; }
+
+.mahjong-tile.free:hover {
+  transform: translate(-2px, -4px); /* Slightly lifting effect with the offset */
+  filter: brightness(1.1);
+  z-index: 100 !important;
+}
+
+.mahjong-tile.blocked {
+  background-color: var(--tile-blocked-bg);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.mahjong-tile.selected {
+  background-color: var(--tile-selected);
+  border-color: var(--tile-selected-border);
+  animation: pulse 1.5s infinite alternate;
+  z-index: 90 !important;
+}
+
+@keyframes pulse {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.08); }
+}
+
+.win-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.win-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.win-overlay h2 {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+}
